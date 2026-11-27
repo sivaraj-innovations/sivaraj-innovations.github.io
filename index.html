@@ -5,15 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="description" content="Sivaraj Chinnathambi - Mathematics Educator, Technology Enthusiast, Data Analytics and Educational Innovation.">
+<meta name="description" content="Sivaraj Chinnathambi - Mathematics Educator, Data Analytics, Technology and Educational Innovation.">
 
 <title>Sivaraj Innovations | Professional Portfolio</title>
 
 <style>
 
-/* =========================
-   1. WEBSITE COLORS
-========================= */
+/* 1. WEBSITE COLORS */
 
 :root {
   --bg: #0b1425;
@@ -23,6 +21,7 @@
   --text: #f8fafc;
   --muted: #a5b5cc;
   --border: #26374d;
+  --button-text: #0b1425;
 }
 
 body.light {
@@ -33,11 +32,10 @@ body.light {
   --text: #0f172a;
   --muted: #475569;
   --border: #cbd5e1;
+  --button-text: #ffffff;
 }
 
-/* =========================
-   2. GENERAL SETTINGS
-========================= */
+/* 2. GENERAL SETTINGS */
 
 * {
   margin: 0;
@@ -63,7 +61,7 @@ a {
 
 section {
   padding: 85px 8%;
-  scroll-margin-top: 100px;
+  scroll-margin-top: 110px;
 }
 
 h1, h2, h3 {
@@ -91,9 +89,7 @@ p {
   background: var(--surface);
 }
 
-/* =========================
-   3. NAVIGATION BAR
-========================= */
+/* 3. NAVIGATION BAR */
 
 nav {
   position: sticky;
@@ -101,7 +97,7 @@ nav {
   z-index: 1000;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
-  padding: 18px 7%;
+  padding: 18px 5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -143,25 +139,24 @@ nav {
   font-size: 18px;
 }
 
-/* =========================
-   4. HOMEPAGE
-========================= */
+/* 4. HOMEPAGE */
 
 .hero {
   min-height: 85vh;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 60px;
+  gap: 50px;
   background: radial-gradient(
     ellipse at top right,
-    rgba(56, 189, 248, 0.12),
+    rgba(56,189,248,0.12),
     transparent 65%
   );
 }
 
 .hero-content {
-  max-width: 750px;
+  max-width: 800px;
+  min-width: 0;
   animation: appear 0.8s ease-out;
 }
 
@@ -173,7 +168,7 @@ nav {
 }
 
 .hero h1 {
-  font-size: clamp(38px, 5.5vw, 72px);
+  font-size: clamp(36px, 5.5vw, 72px);
   margin: 20px 0;
   overflow-wrap: anywhere;
 }
@@ -188,9 +183,7 @@ nav {
   max-width: 650px;
 }
 
-/* =========================
-   5. PROFILE PHOTOGRAPH
-========================= */
+/* 5. PROFILE PHOTOGRAPH */
 
 .avatar {
   width: 300px;
@@ -202,7 +195,7 @@ nav {
   overflow: hidden;
   background: #ffffff;
   position: relative;
-  box-shadow: 0 0 35px rgba(56, 189, 248, 0.30);
+  box-shadow: 0 0 35px rgba(56,189,248,0.30);
   animation: appear 1s ease-out;
 }
 
@@ -216,24 +209,24 @@ nav {
   display: block;
 }
 
-/* =========================
-   6. BUTTONS
-========================= */
+/* 6. WEBSITE BUTTONS */
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
 
 .btn {
   display: inline-block;
   background: var(--accent);
-  color: #0b1425;
-  padding: 13px 24px;
-  margin: 25px 10px 0 0;
+  color: var(--button-text);
+  padding: 13px 22px;
   border: 1px solid var(--accent);
   border-radius: 8px;
   font-weight: bold;
   transition: transform 0.3s, opacity 0.3s;
-}
-
-body.light .btn {
-  color: #ffffff;
 }
 
 .btn:hover {
@@ -246,9 +239,13 @@ body.light .btn {
   color: var(--accent);
 }
 
-/* =========================
-   7. CARDS AND GRIDS
-========================= */
+.btn.cv {
+  background: #15803d;
+  border-color: #15803d;
+  color: #ffffff;
+}
+
+/* 7. CARDS AND GRIDS */
 
 .grid {
   display: grid;
@@ -297,9 +294,7 @@ body.light .btn {
   margin-bottom: 15px;
 }
 
-/* =========================
-   8. ABOUT SECTION
-========================= */
+/* 8. ABOUT SECTION */
 
 .about-text {
   max-width: 950px;
@@ -310,9 +305,25 @@ body.light .btn {
   margin-bottom: 18px;
 }
 
-/* =========================
-   9. CONTACT SECTION
-========================= */
+/* 9. CV SECTION */
+
+.cv-section {
+  text-align: center;
+}
+
+.cv-section p {
+  max-width: 700px;
+  margin: 0 auto 25px;
+}
+
+.cv-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+/* 10. CONTACT SECTION */
 
 .contact {
   text-align: center;
@@ -331,9 +342,7 @@ body.light .btn {
   margin-top: 30px;
 }
 
-/* =========================
-   10. FOOTER
-========================= */
+/* 11. FOOTER */
 
 footer {
   background: var(--surface);
@@ -351,16 +360,13 @@ footer p {
   margin-top: 10px;
 }
 
-/* =========================
-   11. ANIMATIONS
-========================= */
+/* 12. ANIMATIONS */
 
 @keyframes appear {
   from {
     opacity: 0;
     transform: translateY(20px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -375,9 +381,7 @@ footer p {
   }
 }
 
-/* =========================
-   12. MOBILE RESPONSIVE
-========================= */
+/* 13. MOBILE RESPONSIVE DESIGN */
 
 @media (max-width: 850px) {
 
@@ -417,9 +421,13 @@ footer p {
     font-size: 18px;
   }
 
+  .hero-buttons {
+    justify-content: center;
+  }
+
   section {
     padding: 55px 6%;
-    scroll-margin-top: 160px;
+    scroll-margin-top: 180px;
   }
 
   h2 {
@@ -437,9 +445,7 @@ footer p {
 
 <body>
 
-<!-- ======================
-     NAVIGATION
-======================= -->
+<!-- NAVIGATION BAR -->
 
 <nav>
 
@@ -455,6 +461,7 @@ footer p {
     <a href="#skills">Skills</a>
     <a href="#projects">Projects</a>
     <a href="#resources">Resources</a>
+    <a href="#resume">CV</a>
     <a href="#contact">Contact</a>
 
     <button class="theme-button"
@@ -468,9 +475,7 @@ footer p {
 
 </nav>
 
-<!-- ======================
-     HOME SECTION
-======================= -->
+<!-- HOME SECTION -->
 
 <section class="hero" id="home">
 
@@ -498,13 +503,23 @@ footer p {
       real-world challenges.
     </p>
 
-    <a class="btn" href="#projects">
-      Explore My Work
-    </a>
+    <div class="hero-buttons">
 
-    <a class="btn outline" href="#contact">
-      Contact Me
-    </a>
+      <a class="btn" href="#projects">
+        Explore My Work
+      </a>
+
+      <a class="btn outline" href="#contact">
+        Contact Me
+      </a>
+
+      <a class="btn cv"
+         href="./Sivaraj_CV.pdf"
+         download="Sivaraj_CV.pdf">
+        ↓ Download CV
+      </a>
+
+    </div>
 
   </div>
 
@@ -519,9 +534,7 @@ footer p {
 
 </section>
 
-<!-- ======================
-     ABOUT ME
-======================= -->
+<!-- ABOUT ME -->
 
 <section id="about" class="alt">
 
@@ -556,9 +569,7 @@ footer p {
 
 </section>
 
-<!-- ======================
-     PROFESSIONAL EXPERIENCE
-======================= -->
+<!-- PROFESSIONAL EXPERIENCE -->
 
 <section id="experience">
 
@@ -615,9 +626,7 @@ footer p {
 
 </section>
 
-<!-- ======================
-     PROFESSIONAL SKILLS
-======================= -->
+<!-- PROFESSIONAL AND TECHNICAL SKILLS -->
 
 <section id="skills" class="alt">
 
@@ -686,9 +695,7 @@ footer p {
 
 </section>
 
-<!-- ======================
-     PROJECTS
-======================= -->
+<!-- PROJECTS SECTION -->
 
 <section id="projects">
 
@@ -769,9 +776,7 @@ footer p {
 
 </section>
 
-<!-- ======================
-     DIGITAL CLASSROOM
-======================= -->
+<!-- DIGITAL CLASSROOM -->
 
 <section id="resources" class="alt">
 
@@ -841,11 +846,43 @@ footer p {
 
 </section>
 
-<!-- ======================
-     CONTACT
-======================= -->
+<!-- PROFESSIONAL CV SECTION -->
 
-<section id="contact" class="contact">
+<section id="resume" class="cv-section">
+
+  <h2>
+    Professional <span class="highlight">CV</span>
+  </h2>
+
+  <p>
+    Explore my professional background,
+    educational qualifications, teaching
+    experience and skills through my
+    curriculum vitae.
+  </p>
+
+  <div class="cv-buttons">
+
+    <a class="btn outline"
+       href="./Sivaraj_CV.pdf"
+       target="_blank"
+       rel="noopener noreferrer">
+      View CV
+    </a>
+
+    <a class="btn cv"
+       href="./Sivaraj_CV.pdf"
+       download="Sivaraj_CV.pdf">
+      ↓ Download CV
+    </a>
+
+  </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section id="contact" class="contact alt">
 
   <h2>
     Let's <span class="highlight">Connect</span>
@@ -872,13 +909,17 @@ footer p {
       GitHub Profile
     </a>
 
+    <a class="btn cv"
+       href="./Sivaraj_CV.pdf"
+       download="Sivaraj_CV.pdf">
+      ↓ Download CV
+    </a>
+
   </div>
 
 </section>
 
-<!-- ======================
-     FOOTER
-======================= -->
+<!-- FOOTER -->
 
 <footer>
 
@@ -894,9 +935,7 @@ footer p {
 
 </footer>
 
-<!-- ======================
-     JAVASCRIPT
-======================= -->
+<!-- JAVASCRIPT -->
 
 <script>
 
