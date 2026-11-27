@@ -4,191 +4,451 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sivaraj Chinnathambi | Portfolio</title>
+
+<meta name="description" content="Sivaraj Chinnathambi - Mathematics Educator, Technology Enthusiast, Data Analytics and Educational Innovation.">
+
+<title>Sivaraj Innovations | Professional Portfolio</title>
 
 <style>
+
+/* =========================
+   1. WEBSITE COLORS
+========================= */
+
 :root {
   --bg: #0b1425;
+  --surface: #101c30;
   --card: #142238;
   --accent: #38bdf8;
   --text: #f8fafc;
   --muted: #a5b5cc;
+  --border: #26374d;
 }
+
+body.light {
+  --bg: #f8fafc;
+  --surface: #eaf1f8;
+  --card: #ffffff;
+  --accent: #0369a1;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+}
+
+/* =========================
+   2. GENERAL SETTINGS
+========================= */
+
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
+
 html {
   scroll-behavior: smooth;
 }
+
 body {
-  font-family: Arial, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.7;
+  transition: background 0.3s, color 0.3s;
 }
+
+a {
+  text-decoration: none;
+}
+
+section {
+  padding: 85px 8%;
+  scroll-margin-top: 100px;
+}
+
+h1, h2, h3 {
+  line-height: 1.3;
+}
+
+h2 {
+  font-size: 36px;
+  margin-bottom: 30px;
+}
+
+h3 {
+  margin-bottom: 12px;
+}
+
+p {
+  color: var(--muted);
+}
+
+.highlight {
+  color: var(--accent);
+}
+
+.alt {
+  background: var(--surface);
+}
+
+/* =========================
+   3. NAVIGATION BAR
+========================= */
+
 nav {
   position: sticky;
   top: 0;
-  z-index: 10;
-  background: #0b1425;
-  border-bottom: 1px solid #26374d;
+  z-index: 1000;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
   padding: 18px 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
   gap: 15px;
+  flex-wrap: wrap;
 }
+
 .logo {
-  font-size: 26px;
+  font-size: 23px;
   font-weight: bold;
   color: var(--accent);
+  letter-spacing: 1px;
 }
-nav a {
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.nav-links a {
   color: var(--text);
-  text-decoration: none;
-  margin-left: 18px;
   font-size: 14px;
+  transition: color 0.3s;
 }
-nav a:hover {
+
+.nav-links a:hover {
   color: var(--accent);
 }
-section {
-  padding: 75px 8%;
-  scroll-margin-top: 120px;
+
+.theme-button {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
 }
+
+/* =========================
+   4. HOMEPAGE
+========================= */
+
 .hero {
   min-height: 85vh;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 40px;
+  gap: 60px;
   background: radial-gradient(
     ellipse at top right,
-    #17365c, #0b1425 65%
+    rgba(56, 189, 248, 0.12),
+    transparent 65%
   );
 }
+
 .hero-content {
-  max-width: 700px;
+  max-width: 750px;
+  animation: appear 0.8s ease-out;
 }
+
 .eyebrow {
   color: var(--accent);
-  letter-spacing: 3px;
   font-size: 13px;
-}
-h1 {
-  font-size: clamp(38px, 6vw, 72px);
-  line-height: 1.15;
-  margin: 20px 0;
-}
-h2 {
-  font-size: 32px;
-  margin-bottom: 25px;
-}
-h3 {
-  margin-bottom: 12px;
-}
-p {
-  color: var(--muted);
-}
-.highlight {
-  color: var(--accent);
-}
-.btn {
-  display: inline-block;
-  padding: 12px 22px;
-  margin: 24px 10px 0 0;
-  background: var(--accent);
-  color: #0b1425;
-  text-decoration: none;
-  border-radius: 8px;
+  letter-spacing: 4px;
   font-weight: bold;
 }
+
+.hero h1 {
+  font-size: clamp(38px, 5.5vw, 72px);
+  margin: 20px 0;
+  overflow-wrap: anywhere;
+}
+
+.hero h3 {
+  font-size: 21px;
+  margin: 20px 0;
+}
+
+.hero p {
+  font-size: 17px;
+  max-width: 650px;
+}
+
+/* =========================
+   5. PROFILE PHOTOGRAPH
+========================= */
+
+.avatar {
+  width: 300px;
+  height: 300px;
+  min-width: 300px;
+  flex-shrink: 0;
+  border: 4px solid var(--accent);
+  border-radius: 50%;
+  overflow: hidden;
+  background: #ffffff;
+  position: relative;
+  box-shadow: 0 0 35px rgba(56, 189, 248, 0.30);
+  animation: appear 1s ease-out;
+}
+
+.avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+}
+
+/* =========================
+   6. BUTTONS
+========================= */
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #0b1425;
+  padding: 13px 24px;
+  margin: 25px 10px 0 0;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  font-weight: bold;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+body.light .btn {
+  color: #ffffff;
+}
+
 .btn:hover {
+  transform: translateY(-3px);
   opacity: 0.85;
 }
-.outline {
+
+.btn.outline {
   background: transparent;
   color: var(--accent);
-  border: 1px solid var(--accent);
 }
-                    .avatar {   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }
-  width: 240px;
-  height: 240px;
-  flex-shrink: 0;
-  border: 3px solid var(--accent);
-  border-radius: 50%;
-  background: #142238;
-  display: grid;
-  place-items: center;
-  font-size: 76px;
-  color: var(--accent);
-}
+
+/* =========================
+   7. CARDS AND GRIDS
+========================= */
+
 .grid {
   display: grid;
   grid-template-columns:
-    repeat(auto-fit, minmax(230px, 1fr));
-  gap: 22px;
+    repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
 }
+
 .card {
   background: var(--card);
   padding: 28px;
-  border: 1px solid #26374d;
+  border: 1px solid var(--border);
   border-radius: 16px;
-  transition: transform 0.3s;
+  transition: transform 0.3s,
+              border-color 0.3s,
+              box-shadow 0.3s;
 }
+
 .card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px);
   border-color: var(--accent);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
 }
+
+.card-icon {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
 .tag {
   display: inline-block;
   color: var(--accent);
-  background: #17365c;
-  padding: 5px 12px;
-  margin: 5px;
+  background: rgba(56,189,248,0.12);
+  padding: 6px 12px;
+  margin: 5px 3px;
   border-radius: 20px;
   font-size: 13px;
 }
-.alt {
-  background: #101c30;
+
+.status {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
 }
-footer {
+
+/* =========================
+   8. ABOUT SECTION
+========================= */
+
+.about-text {
+  max-width: 950px;
+  font-size: 17px;
+}
+
+.about-text p {
+  margin-bottom: 18px;
+}
+
+/* =========================
+   9. CONTACT SECTION
+========================= */
+
+.contact {
   text-align: center;
-  padding: 25px;
-  border-top: 1px solid #26374d;
 }
-@media (max-width: 700px) {
+
+.contact p {
+  max-width: 700px;
+  margin: auto;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+/* =========================
+   10. FOOTER
+========================= */
+
+footer {
+  background: var(--surface);
+  text-align: center;
+  padding: 35px 20px;
+  border-top: 1px solid var(--border);
+}
+
+footer h3 {
+  color: var(--accent);
+}
+
+footer p {
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* =========================
+   11. ANIMATIONS
+========================= */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================
+   12. MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 850px) {
+
+  nav {
+    justify-content: center;
+    padding: 15px 5%;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
   .hero {
     flex-direction: column-reverse;
     text-align: center;
+    gap: 30px;
+    padding-top: 45px;
+    padding-bottom: 45px;
   }
-                     .avatar {   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }   width: 280px;   height: 280px;   flex-shrink: 0;   border: 4px solid var(--accent);   border-radius: 50%;   overflow: hidden;   background: #ffffff;   display: block;   box-shadow: 0 0 30px rgba(56, 189, 248, 0.25); }  .avatar img {   width: 100%;   height: 100%;   object-fit: cover;   object-position: center 25%;   display: block; }
-    width: 160px;
-    height: 160px;
-    font-size: 50px;
+
+  .avatar {
+    width: 210px;
+    height: 210px;
+    min-width: 210px;
   }
-  nav {
-    justify-content: center;
+
+  .hero h1 {
+    font-size: 40px;
   }
-  nav a {
-    margin: 6px;
-    display: inline-block;
+
+  .hero h3 {
+    font-size: 18px;
   }
+
   section {
-    padding: 50px 6%;
+    padding: 55px 6%;
+    scroll-margin-top: 160px;
   }
+
+  h2 {
+    font-size: 28px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
 }
+
 </style>
 </head>
 
 <body>
 
+<!-- ======================
+     NAVIGATION
+======================= -->
+
 <nav>
-  <div class="logo">SC.</div>
-  <div>
+
+  <a href="#home" class="logo">
+    SIVARAJ INNOVATIONS
+  </a>
+
+  <div class="nav-links">
+
     <a href="#home">Home</a>
     <a href="#about">About</a>
     <a href="#experience">Experience</a>
@@ -196,25 +456,46 @@ footer {
     <a href="#projects">Projects</a>
     <a href="#resources">Resources</a>
     <a href="#contact">Contact</a>
+
+    <button class="theme-button"
+            id="themeButton"
+            onclick="toggleTheme()"
+            aria-label="Switch color theme">
+      ☀️
+    </button>
+
   </div>
+
 </nav>
 
+<!-- ======================
+     HOME SECTION
+======================= -->
+
 <section class="hero" id="home">
+
   <div class="hero-content">
+
     <span class="eyebrow">
       WELCOME TO MY PORTFOLIO
     </span>
 
-    <h1>Sivaraj <span class="highlight">
-      Chinnathambi
-    </span></h1>
+    <h1>
+      Sivaraj
+      <span class="highlight">
+        Chinnathambi
+      </span>
+    </h1>
 
-    <h3>Educator | Innovator | Problem Solver</h3>
+    <h3>
+      Educator | Innovator | Problem Solver
+    </h3>
 
     <p>
-      Connecting mathematics, education, data
-      analytics and technology to develop
-      meaningful solutions for the future.
+      Connecting mathematics, education,
+      data analytics and technology to
+      develop meaningful solutions for
+      real-world challenges.
     </p>
 
     <a class="btn" href="#projects">
@@ -224,167 +505,455 @@ footer {
     <a class="btn outline" href="#contact">
       Contact Me
     </a>
+
   </div>
 
-  <div class="avatar">   <img src="profile.jpg"        alt="Sivaraj Chinnathambi"        style="width:100%;               height:100%;               object-fit:cover;               border-radius:50%;"> </div>
+  <div class="avatar">
+
+    <img src="./profile.jpg"
+         alt="Sivaraj Chinnathambi"
+         width="300"
+         height="300">
+
+  </div>
+
 </section>
+
+<!-- ======================
+     ABOUT ME
+======================= -->
 
 <section id="about" class="alt">
-  <h2>About <span class="highlight">Me</span></h2>
 
-  <p>
-    I am a Mathematics educator with a strong
-    interest in technology, analytical thinking,
-    programming and educational innovation.
-    I am passionate about making mathematics
-    accessible and developing technology-based
-    solutions to real-world problems.
-  </p>
+  <h2>
+    About <span class="highlight">Me</span>
+  </h2>
+
+  <div class="about-text">
+
+    <p>
+      I am a Mathematics educator with a
+      passion for education, technology,
+      analytical thinking and innovation.
+    </p>
+
+    <p>
+      My interests include mathematics
+      education, programming, data analytics,
+      artificial intelligence and the
+      development of technology-based
+      solutions.
+    </p>
+
+    <p>
+      My goal is to combine education and
+      technology to create meaningful learning
+      experiences and solve real-world
+      problems.
+    </p>
+
+  </div>
+
 </section>
+
+<!-- ======================
+     PROFESSIONAL EXPERIENCE
+======================= -->
 
 <section id="experience">
-  <h2>Professional Experience</h2>
+
+  <h2>
+    Professional
+    <span class="highlight">Experience</span>
+  </h2>
 
   <div class="grid">
+
     <article class="card">
-      <h3>Mathematics Education</h3>
+
+      <div class="card-icon">🎓</div>
+
+      <h3>Mathematics Educator</h3>
+
       <p>
-        Mathematics teaching, lesson planning,
-        assessment design and student engagement.
+        Mathematics instruction, student
+        engagement, classroom management
+        and assessment development.
       </p>
+
     </article>
 
     <article class="card">
+
+      <div class="card-icon">📚</div>
+
       <h3>Curriculum Development</h3>
+
       <p>
-        Developing structured learning materials,
-        worksheets and classroom activities.
+        Designing lesson plans, worksheets,
+        examinations and structured
+        learning activities.
       </p>
+
     </article>
 
     <article class="card">
+
+      <div class="card-icon">💻</div>
+
       <h3>Educational Technology</h3>
+
       <p>
-        Exploring digital learning, interactive
-        assessments and AI-supported education.
+        Exploring interactive learning,
+        digital assessments and
+        AI-supported educational tools.
       </p>
+
     </article>
+
   </div>
+
 </section>
+
+<!-- ======================
+     PROFESSIONAL SKILLS
+======================= -->
 
 <section id="skills" class="alt">
-  <h2>Professional & Technical Skills</h2>
+
+  <h2>
+    Professional &
+    <span class="highlight">Technical Skills</span>
+  </h2>
 
   <div class="grid">
+
     <article class="card">
+
+      <div class="card-icon">📐</div>
+
       <h3>Education</h3>
+
       <span class="tag">Mathematics</span>
-      <span class="tag">Lesson Planning</span>
-      <span class="tag">Assessment</span>
       <span class="tag">CBSE</span>
+      <span class="tag">Lesson Planning</span>
+      <span class="tag">Assessment Design</span>
+      <span class="tag">Classroom Management</span>
+
     </article>
 
     <article class="card">
-      <h3>Technology</h3>
+
+      <div class="card-icon">💻</div>
+
+      <h3>Programming & Technology</h3>
+
       <span class="tag">Python</span>
       <span class="tag">SQL</span>
-      <span class="tag">Excel</span>
       <span class="tag">Java</span>
+      <span class="tag">Microsoft Excel</span>
+      <span class="tag">Algorithms</span>
+
     </article>
 
     <article class="card">
-      <h3>Analytical Skills</h3>
-      <span class="tag">Problem Solving</span>
-      <span class="tag">Algorithms</span>
+
+      <div class="card-icon">📊</div>
+
+      <h3>Data & Analytical Skills</h3>
+
+      <span class="tag">Data Analytics</span>
       <span class="tag">Logical Thinking</span>
+      <span class="tag">Problem Solving</span>
       <span class="tag">Decision Making</span>
+
     </article>
+
+    <article class="card">
+
+      <div class="card-icon">🤖</div>
+
+      <h3>Innovation Interests</h3>
+
+      <span class="tag">Artificial Intelligence</span>
+      <span class="tag">EdTech</span>
+      <span class="tag">Automation</span>
+      <span class="tag">Digital Learning</span>
+
+    </article>
+
   </div>
+
 </section>
+
+<!-- ======================
+     PROJECTS
+======================= -->
 
 <section id="projects">
-  <h2>Featured <span class="highlight">
-    Projects
-  </span></h2>
+
+  <h2>
+    Featured <span class="highlight">Projects</span>
+  </h2>
 
   <div class="grid">
+
     <article class="card">
-      <span class="tag">In Development</span>
+
+      <div class="card-icon">🚀</div>
+
+      <span class="status">IN DEVELOPMENT</span>
+
       <h3>MathVerse AI</h3>
+
       <p>
-        An interactive fraction learning concept
-        with adaptive feedback and educational
-        challenges for young learners.
+        An interactive mathematics learning
+        concept designed to support students
+        through adaptive fraction challenges,
+        immediate feedback and engaging
+        learning experiences.
       </p>
+
     </article>
 
     <article class="card">
-      <span class="tag">Project Concept</span>
-      <h3>Enterprise Data Control & AI Security</h3>
+
+      <div class="card-icon">📈</div>
+
+      <span class="status">LEARNING PORTFOLIO</span>
+
+      <h3>Data Analytics Projects</h3>
+
       <p>
-        Exploring solutions for enterprise data
-        governance and artificial intelligence
-        security.
+        Developing practical analytical
+        projects using Python, SQL and Excel
+        to support data-driven decisions.
       </p>
+
     </article>
 
     <article class="card">
-      <span class="tag">Learning Portfolio</span>
-      <h3>Data Analytics</h3>
+
+      <div class="card-icon">🧠</div>
+
+      <span class="status">EXPLORATION</span>
+
+      <h3>AI & Innovation</h3>
+
       <p>
-        Developing analytical projects using
-        Python, SQL and Excel to support
-        data-driven decisions.
+        Exploring artificial intelligence
+        and technology-based solutions
+        for education, business and
+        real-world challenges.
       </p>
+
     </article>
+
+    <article class="card">
+
+      <div class="card-icon">🌐</div>
+
+      <span class="status">LIVE PROJECT</span>
+
+      <h3>Personal Portfolio Website</h3>
+
+      <p>
+        A responsive professional portfolio
+        developed using HTML, CSS,
+        JavaScript and GitHub Pages.
+      </p>
+
+    </article>
+
   </div>
+
 </section>
+
+<!-- ======================
+     DIGITAL CLASSROOM
+======================= -->
 
 <section id="resources" class="alt">
-  <h2>Digital Classroom</h2>
+
+  <h2>
+    Digital <span class="highlight">Classroom</span>
+  </h2>
 
   <div class="grid">
+
     <article class="card">
+
+      <div class="card-icon">📝</div>
+
       <h3>Mathematics Worksheets</h3>
-      <p>Learning resources coming soon.</p>
+
+      <p>
+        Practice worksheets and
+        mathematics learning materials.
+        Coming soon.
+      </p>
+
     </article>
 
     <article class="card">
+
+      <div class="card-icon">🧩</div>
+
       <h3>Interactive Quizzes</h3>
-      <p>Digital assessments coming soon.</p>
+
+      <p>
+        Digital quizzes and
+        mathematics challenges.
+        Coming soon.
+      </p>
+
     </article>
 
     <article class="card">
+
+      <div class="card-icon">📖</div>
+
       <h3>Teaching Resources</h3>
-      <p>Classroom materials coming soon.</p>
+
+      <p>
+        Lesson plans, presentations
+        and classroom activities.
+        Coming soon.
+      </p>
+
     </article>
+
+    <article class="card">
+
+      <div class="card-icon">🏆</div>
+
+      <h3>Mathematics Competitions</h3>
+
+      <p>
+        Creative mathematics activities
+        and problem-solving challenges.
+        Coming soon.
+      </p>
+
+    </article>
+
   </div>
+
 </section>
 
-<section id="contact">
-  <h2>Let's <span class="highlight">
-    Connect
-  </span></h2>
+<!-- ======================
+     CONTACT
+======================= -->
+
+<section id="contact" class="contact">
+
+  <h2>
+    Let's <span class="highlight">Connect</span>
+  </h2>
 
   <p>
     Open to professional opportunities,
-    educational collaborations, technology
-    projects and innovative partnerships.
+    educational collaborations,
+    technology projects and
+    innovative partnerships.
   </p>
 
-  <p>Contact details will be added soon.</p>
+  <div class="contact-links">
+
+    <a class="btn"
+       href="mailto:chinnathambisivaraj2@gmail.com">
+      ✉ Email Me
+    </a>
+
+    <a class="btn outline"
+       href="https://github.com/sivaraj-innovations"
+       target="_blank"
+       rel="noopener noreferrer">
+      GitHub Profile
+    </a>
+
+  </div>
+
 </section>
 
+<!-- ======================
+     FOOTER
+======================= -->
+
 <footer>
+
+  <h3>SIVARAJ INNOVATIONS</h3>
+
+  <p>Educate. Innovate. Transform.</p>
+
   <p>
     &copy; <span id="year"></span>
-    Sivaraj Chinnathambi. All rights reserved.
+    Sivaraj Chinnathambi.
+    All rights reserved.
   </p>
+
 </footer>
 
+<!-- ======================
+     JAVASCRIPT
+======================= -->
+
 <script>
+
 document.getElementById("year").textContent =
   new Date().getFullYear();
+
+function updateThemeButton() {
+
+  const button =
+    document.getElementById("themeButton");
+
+  const isLight =
+    document.body.classList.contains("light");
+
+  button.textContent = isLight ? "🌙" : "☀️";
+
+  button.setAttribute(
+    "aria-label",
+    isLight
+      ? "Switch to dark mode"
+      : "Switch to light mode"
+  );
+
+}
+
+function toggleTheme() {
+
+  document.body.classList.toggle("light");
+
+  try {
+
+    localStorage.setItem(
+      "websiteTheme",
+      document.body.classList.contains("light")
+        ? "light"
+        : "dark"
+    );
+
+  } catch (error) {}
+
+  updateThemeButton();
+
+}
+
+try {
+
+  if (localStorage.getItem("websiteTheme")
+      === "light") {
+
+    document.body.classList.add("light");
+
+  }
+
+} catch (error) {}
+
+updateThemeButton();
+
 </script>
 
 </body>
